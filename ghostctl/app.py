@@ -423,7 +423,10 @@ class PackagesPage(Vertical):
         table.clear()
         pkgs = core.read_packages(self.current_file())
         for p in pkgs:
-            table.add_row(p, key=p)
+            try:
+                table.add_row(p, key=p)
+            except Exception:
+                continue
         self.query_one("#pkg-count", Static).update(f"Всего: {len(pkgs)}")
 
     @on(Select.Changed, "#pkg-file-select")

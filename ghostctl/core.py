@@ -164,7 +164,14 @@ def systemd_enabled(unit: str) -> bool:
 def read_packages(path: Path) -> list[str]:
     if not path.exists():
         return []
-    return [ln.strip() for ln in path.read_text().splitlines() if ln.strip()]
+    seen: set[str] = set()
+    result: list[str] = []
+    for ln in path.read_text().splitlines():
+        name = ln.strip()
+        if name and name not in seen:
+            seen.add(name)
+            result.append(name)
+    return result
 
 
 def write_packages(path: Path, packages: list[str]) -> None:
