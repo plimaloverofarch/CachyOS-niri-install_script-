@@ -1,0 +1,241 @@
+/* ==========================================================================
+   GhostCtl — Catppuccin Mocha
+   ========================================================================== */
+
+Screen {
+    background: $background;
+    layout: vertical;
+}
+
+/* ---------- Header / Footer ---------- */
+
+#app-header {
+    height: 3;
+    background: $panel;
+    border-bottom: solid $surface;
+    padding: 0 2;
+    layout: horizontal;
+    align: left middle;
+}
+
+#app-header .title {
+    color: $primary;
+    text-style: bold;
+    width: auto;
+}
+
+#app-header .os-badge {
+    color: $text-muted;
+    width: 1fr;
+    text-align: right;
+    padding-right: 2;
+}
+
+Footer {
+    background: $panel;
+}
+
+/* ---------- Layout: sidebar + content ---------- */
+
+#body {
+    layout: horizontal;
+    height: 1fr;
+}
+
+#sidebar {
+    width: 28;
+    background: $panel;
+    border-right: solid $surface;
+    padding: 1 0;
+}
+
+#sidebar ListItem {
+    padding: 0 2;
+    height: 3;
+    content-align: left middle;
+    color: $text-muted;
+}
+
+#sidebar ListItem.-highlight {
+    background: $surface;
+    color: $text;
+}
+
+#sidebar ListView:focus > ListItem.-highlight {
+    background: $primary 20%;
+    color: $primary;
+    text-style: bold;
+    border-left: thick $primary;
+}
+
+#sidebar .section-label {
+    color: $secondary;
+    text-style: bold;
+    padding: 1 2 0 2;
+    height: 2;
+}
+
+#content {
+    width: 1fr;
+    height: 1fr;
+    padding: 1 3;
+}
+
+/* ---------- Общие элементы страниц ---------- */
+
+.page-title {
+    text-style: bold;
+    color: $primary;
+    height: 2;
+}
+
+.page-subtitle {
+    color: $text-muted;
+    margin-bottom: 1;
+}
+
+.card {
+    background: $panel;
+    border: round $surface;
+    padding: 1 2;
+    margin-bottom: 1;
+}
+
+.card-title {
+    text-style: bold;
+    color: $secondary;
+    margin-bottom: 1;
+}
+
+.hint {
+    color: $text-muted;
+    text-style: italic;
+}
+
+.row {
+    layout: horizontal;
+    height: auto;
+    align: left middle;
+}
+
+.row > Button {
+    margin-right: 1;
+}
+
+.spacer {
+    width: 1fr;
+}
+
+/* ---------- Статусы / бейджи ---------- */
+
+.badge {
+    padding: 0 1;
+    text-style: bold;
+}
+
+.badge-ok {
+    color: $success;
+}
+
+.badge-warn {
+    color: $warning;
+}
+
+.badge-err {
+    color: $error;
+}
+
+.badge-muted {
+    color: $text-muted;
+}
+
+/* ---------- Dashboard stat cards ---------- */
+
+#dashboard-stats {
+    layout: horizontal;
+    height: 7;
+    margin-bottom: 1;
+}
+
+.stat-card {
+    width: 1fr;
+    height: 100%;
+    background: $panel;
+    border: round $surface;
+    margin-right: 1;
+    align: center middle;
+}
+
+.stat-card:last-of-type {
+    margin-right: 0;
+}
+
+.stat-value {
+    text-style: bold;
+    color: $primary;
+    text-align: center;
+    width: 100%;
+}
+
+.stat-label {
+    color: $text-muted;
+    text-align: center;
+    width: 100%;
+}
+
+/* ---------- Логи ---------- */
+
+RichLog {
+    background: $background;
+    border: round $surface;
+    height: 12;
+}
+
+ProgressBar {
+    width: 100%;
+    margin: 1 0;
+}
+
+Bar > .bar--bar {
+    color: $primary;
+}
+
+/* ---------- Формы ---------- */
+
+Input {
+    margin-bottom: 1;
+}
+
+SelectionList {
+    background: $panel;
+    border: round $surface;
+    height: auto;
+    max-height: 16;
+}
+
+DataTable {
+    background: $panel;
+    border: round $surface;
+    height: auto;
+    max-height: 16;
+}
+
+/* ---------- Модалка sudo ---------- */
+
+SudoScreen {
+    align: center middle;
+}
+
+#sudo-box {
+    width: 60;
+    height: auto;
+    background: $panel;
+    border: round $primary;
+    padding: 1 2;
+}
+
+#sudo-box .page-title {
+    color: $warning;
+}
+
+/* ---------- Toasts используют встроенные стили Textual ---------- */
